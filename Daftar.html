@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BagMade.id</title>
+    <meta name="referrer" content="no-referrer">
+    <link rel="stylesheet" href="Daftar.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-inner">
+            <div class="brand-link">
+                <img src="logo.png" alt="BagMade.id">
+                <span class="brand-text">BagMade.id</span>
+            </div>
+
+            <div class="nav-search">
+                <img src="pencarian.png" alt="Cari" class="nav-search-icon">
+                <input type="text" id="searchInput" placeholder="Cari di BagMade.id">
+            </div>
+
+            <div class="nav-right">
+                <a href="index.html" class="nav-item">Beranda</a>
+                <a href="Daftar.html" class="nav-item">Daftar Produk</a>
+                <a href="#" class="nav-cart-btn" id="navCart" title="Keranjang">
+                    <img src="keranjangc.png" alt="Keranjang">
+                </a>
+                <div class="nav-auth-group">
+                    <a href="Login.html" class="btn-nav-login">Masuk</a>
+                    <a href="Register.html" class="btn-nav-register">Daftar</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-wrap">
+        <div class="category-row">
+            <button type="button" class="cat-pill active" data-category="Tas Jinjing">Tas Jinjing</button>
+            <button type="button" class="cat-pill" data-category="Tas Selempang">Tas Selempang</button>
+            <button type="button" class="cat-pill" data-category="Tas Tangan">Tas Tangan</button>
+            <button type="button" class="cat-pill" data-category="Tas Rajut">Tas Rajut</button>
+        </div>
+
+        <div class="catalog-grid-5x2" id="productGrid"></div>
+
+        <div class="pagination-row" id="paginationBar">
+            <span class="pagination-text" id="pageInfo">Menampilkan 1-10 dari 40 Produk</span>
+            <div class="pagination-pill">
+                <button type="button" class="pg-arrow" id="prevPage">&lt;</button>
+                <button type="button" class="pg-num active" data-page="1">1</button>
+                <button type="button" class="pg-num" data-page="2">2</button>
+                <button type="button" class="pg-num" data-page="3">3</button>
+                <button type="button" class="pg-num" data-page="4">4</button>
+                <button type="button" class="pg-arrow" id="nextPage">&gt;</button>
+            </div>
+        </div>
+    </main>
+
+    <div class="login-modal-overlay" id="loginModal">
+        <div class="login-modal-card">
+            <div class="login-modal-icon">
+                <span class="login-modal-badge">!</span>
+            </div>
+            <h3>Login Terlebih Dahulu</h3>
+            <p>Silakan login terlebih dahulu untuk menambahkan produk ke keranjang.</p>
+            <div class="login-modal-actions">
+                <button type="button" class="btn-later" id="btnLater">Nanti Saja</button>
+                <button type="button" class="btn-go-login" id="btnGoLogin">Login Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div>
+                <div class="footer-brand-header">
+                    <div class="footer-logo-wrapper">
+                        <img src="logo.png" alt="BagMade.ID">
+                    </div>
+                    <span class="footer-brand-name">BagMade.ID</span>
+                </div>
+                <p class="footer-description">
+                    Sentuhan dalam kemewahan modern. Karya seni handmade terbaik yang dirancang khusus untuk menemani momen berharga Anda.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="footer-title">TAUTAN CEPAT</h4>
+                <ul class="footer-links">
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                    <li><a href="#">Syarat &amp; Ketentuan</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">IKUTI KAMI</h4>
+                <div class="social-icons">
+                    <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTFAWrdzvuur__Yk5RF9nPtvi7a5LCAC0zqLLhJL0YCQ&s=10" class="footer-logo-social" alt="Sosial 1"></a>
+                    <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQECDRUDMJ7kmDVTxihLNoqtAmxr7Gq2V35hs3sns-owA&s=10" class="footer-logo-social" alt="Sosial 2"></a>
+                    <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRu7lBjcc0Yir2hwYUaWKjFSeEKInht9UiwX29uoxACcg&s=10" class="footer-logo-social" alt="Sosial 3"></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="footer-title">HUBUNGI KAMI</h4>
+                <ul class="contact-info">
+                    <li class="contact-item">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvOE79KGILeKpI_RWoeOgh6xFxhfGAI7MYZd9PBZu47A&s=10" class="footer-logo-contact" alt="Telepon">
+                        <span>+62 803 1303 1303</span>
+                    </li>
+                    <li class="contact-item">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlXIP2d6EiA5cVHPFK-SCRhHtuiwsnz9aqnV6XreFx0g&s=10" class="footer-logo-contact" alt="Email">
+                        <span>bagmadeid0313@gmail.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="Daftar.js"></script>
+</body>
+</html>

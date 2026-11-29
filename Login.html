@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BagMade.id</title>
+    <meta name="referrer" content="no-referrer">
+    <link rel="stylesheet" href="Login.css">
+</head>
+<body>
+    <div class="auth-card">
+        <div class="auth-top">
+            <div class="logo-wrapper">
+                <img src="logo.png" alt="BagMade.id">
+            </div>
+            <p class="auth-subtitle">Login untuk melanjutkan ke BagMade.id</p>
+        </div>
+
+        <form id="loginForm" class="auth-form" novalidate>
+            <div class="form-fields">
+                <div class="field-group">
+                    <label for="email">Email</label>
+                    <div class="field-input">
+                        <img src="email.png" alt="Email" class="field-icon circle-icon">
+                        <input type="email" id="email" placeholder="Masukkan Email">
+                    </div>
+                    <small class="field-error" id="errLoginEmail"></small>
+                </div>
+
+                <div class="field-group last-field">
+                    <label for="password">Password</label>
+                    <div class="field-input">
+                        <img src="password.png" alt="Password" class="field-icon">
+                        <input type="password" id="password" placeholder="Masukkan Password">
+                    </div>
+                    <small class="field-error" id="errLoginPassword"></small>
+                </div>
+
+                <div class="show-pass-row">
+                    <input type="checkbox" id="showPassword">
+                    <label for="showPassword">Show Password</label>
+                </div>
+            </div>
+
+            <div class="submit-row">
+                <button type="submit" class="btn-auth">Login</button>
+            </div>
+        </form>
+
+        <div class="auth-bottom">
+            <div class="or-divider">
+                <span>or</span>
+            </div>
+
+            <a href="#" class="google-row">
+                <img src="gugel.png" alt="Google" class="google-icon">
+                <span>Google</span>
+            </a>
+
+            <p class="switch-auth">
+                Belum Punya Akun? <a href="Register.html">Daftar Sekarang</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="login-modal-overlay" id="loginSuccessModal">
+        <div class="login-modal-card">
+            <img src="https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:best,w_640/v1634025439/01gg91h6ax91c49tv3z4177zbj.png" alt="Login Berhasil" class="login-success-check-img">
+            <h2 class="login-success-title">Login Berhasil!</h2>
+            <button type="button" class="btn-go-home-page" id="btnGoHomePage">Lanjut ke halaman Beranda</button>
+        </div>
+    </div>
+
+    <script src="Login.js"></script>
+</body>
+</html>

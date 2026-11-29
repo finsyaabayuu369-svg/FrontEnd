@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BagMade.id</title>
+    <meta name="referrer" content="no-referrer">
+    <link rel="stylesheet" href="Keranjang.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-inner">
+            <div class="brand-link">
+                <img src="logo.png" alt="BagMade.id">
+                <span class="brand-text">BagMade.id</span>
+            </div>
+
+            <div class="nav-search">
+                <img src="pencarian.png" alt="Cari" class="nav-search-icon">
+                <input type="text" id="searchInput" placeholder="Cari di BagMade.id">
+            </div>
+
+            <div class="nav-right">
+                <a href="Beranda.html" class="nav-item">Beranda</a>
+                <a href="Produk.html" class="nav-item">Daftar Produk</a>
+                <a href="Keranjang.html" class="nav-cart-btn" title="Keranjang">
+                    <img src="keranjangc.png" alt="Keranjang">
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+
+                <div class="profile-dropdown-wrap" id="profileDropdownWrap">
+                    <div class="nav-profile">
+                        <img src="profil.jpg" alt="Profil" class="nav-avatar" id="navAvatarTop">
+                        <span id="navShortUser"></span>
+                    </div>
+
+                    <div class="profile-dropdown-menu">
+                        <div class="dropdown-user-box">
+                            <img src="profil.jpg" alt="Profil" class="nav-avatar large" id="navAvatarDropdown">
+                            <span id="navFullUser">finsyaabayuubayuuubsi</span>
+                        </div>
+
+                        <a href="Riwayat.html" class="dropdown-item">
+                            <img src="riwayatc.png" alt="Riwayat Transaksi">
+                            <span>Riwayat Transaksi</span>
+                        </a>
+
+                        <a href="Profil.html" class="dropdown-item">
+                            <img src="profilc.png" alt="Edit Profil">
+                            <span>Edit Profil</span>
+                        </a>
+
+                        <a href="index.html" class="dropdown-item" id="btnLogout">
+                            <img src="logoutc.png" alt="Log Out">
+                            <span>Log Out</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="nav-backdrop" id="navBackdrop"></div>
+
+    <div class="cart-page-bg">
+        <main class="cart-container" id="mainCartContent">
+            <h1 class="cart-heading">Keranjang</h1>
+
+            <div class="cart-columns">
+                <div class="cart-left-col">
+                    <div class="select-all-card" id="selectAllCard">
+                        <label class="brown-check">
+                            <input type="checkbox" id="checkAll">
+                            <span class="check-box"></span>
+                            <span class="check-label">Pilih Semua <span class="count-grey" id="totalCountText">(0)</span></span>
+                        </label>
+                        <button type="button" class="btn-hapus-top" id="btnDeleteSelected">Hapus</button>
+                    </div>
+
+                    <div id="cartItemsContainer" class="cart-list"></div>
+
+                    <div class="empty-cart-card" id="emptyCartState">
+                        <img class="empty-cart-img" src="keranjangp.png" alt="Keranjang Kosong">
+                        <div class="empty-cart-text">
+                            <h2>Wah, keranjang belanjamu kosong</h2>
+                            <p>Yuk, isi dengan barang-barang impianmu!</p>
+                            <button type="button" class="btn-start-shopping" onclick="window.location.href='Produk.html'">Mulai Belanja</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="summary-box">
+                        <h2>Ringkasan Belanja</h2>
+                        <div class="summary-total-row">
+                            <span>Total</span>
+                            <strong id="summaryTotal">-</strong>
+                        </div>
+                        <hr class="summary-hr">
+                        <div class="summary-btn-center">
+                            <button type="button" class="btn-checkout" id="btnCheckout">Checkout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="rec-section">
+                <h2>Rekomendasi untukmu</h2>
+                <div class="cards-3col">
+                    <div class="h-catalog-item" data-id="prod_81">
+                        <div class="h-card-box" onclick="openProduct('prod_81')">
+                            <img class="h-card-img" src="21.jpg" alt="Tas Tangan Wanita Kulit Asli, Model Elegan Beige">
+                            <div class="h-card-info">
+                                <p class="h-card-title">Tas Tangan Wanita Kulit Asli, Model Elegan Beige</p>
+                                <div class="h-card-meta">
+                                    <span>Rp 299.000</span>
+                                    <span class="card-stock-text">Stok : 28</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="h-card-buttons">
+                            <button type="button" class="btn-h-buy" onclick="buyProductNow('prod_81')">Beli Sekarang</button>
+                            <button type="button" class="btn-h-cart" onclick="addProductToCart(this, 'prod_81')" title="Tambah ke Keranjang">
+                                <img src="keranjangp.png" alt="Keranjang">
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="h-catalog-item" data-id="prod_82">
+                        <div class="h-card-box" onclick="openProduct('prod_82')">
+                            <img class="h-card-img" src="22.png" alt="Tas Tangan Wanita Kulit Asli, Model Elegan Silver">
+                            <div class="h-card-info">
+                                <p class="h-card-title">Tas Tangan Wanita Kulit Asli, Model Elegan Silver</p>
+                                <div class="h-card-meta">
+                                    <span>Rp 299.000</span>
+                                    <span class="card-stock-text">Stok : 27</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="h-card-buttons">
+                            <button type="button" class="btn-h-buy" onclick="buyProductNow('prod_82')">Beli Sekarang</button>
+                            <button type="button" class="btn-h-cart" onclick="addProductToCart(this, 'prod_82')" title="Tambah ke Keranjang">
+                                <img src="keranjangp.png" alt="Keranjang">
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="h-catalog-item" data-id="prod_122">
+                        <div class="h-card-box" onclick="openProduct('prod_122')">
+                            <img class="h-card-img" src="32.png" alt="Tas Tangan Wanita Kulit Asli, Model Elegan Putih Rajut">
+                            <div class="h-card-info">
+                                <p class="h-card-title">Tas Tangan Wanita Kulit Asli, Model Elegan Putih Rajut</p>
+                                <div class="h-card-meta">
+                                    <span>Rp 299.000</span>
+                                    <span class="card-stock-text">Stok : 27</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="h-card-buttons">
+                            <button type="button" class="btn-h-buy" onclick="buyProductNow('prod_122')">Beli Sekarang</button>
+                            <button type="button" class="btn-h-cart" onclick="addProductToCart(this, 'prod_122')" title="Tambah ke Keranjang">
+                                <img src="keranjangp.png" alt="Keranjang">
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="h-catalog-item" data-id="prod_83">
+                        <div class="h-card-box" onclick="openProduct('prod_83')">
+                            <img class="h-card-img" src="23.png" alt="Tas Tangan Wanita Kulit Asli, Model Elegan Cream">
+                            <div class="h-card-info">
+                                <p class="h-card-title">Tas Tangan Wanita Kulit Asli, Model Elegan Cream</p>
+                                <div class="h-card-meta">
+                                    <span>Rp 299.000</span>
+                                    <span class="card-stock-text">Stok : 26</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="h-card-buttons">
+                            <button type="button" class="btn-h-buy" onclick="buyProductNow('prod_83')">Beli Sekarang</button>
+                            <button type="button" class="btn-h-cart" onclick="addProductToCart(this, 'prod_83')" title="Tambah ke Keranjang">
+                                <img src="keranjangp.png" alt="Keranjang">
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="h-catalog-item" data-id="prod_84">
+                        <div class="h-card-box" onclick="openProduct('prod_84')">
+                            <img class="h-card-img" src="24.png" alt="Tas Tangan Wanita Kulit Asli, Model Elegan Hitam">
+                            <div class="h-card-info">
+                                <p class="h-card-title">Tas Tangan Wanita Kulit Asli, Model Elegan Hitam</p>
+                                <div class="h-card-meta">
+                                    <span>Rp 299.000</span>
+                                    <span class="card-stock-text">Stok : 25</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="h-card-buttons">
+                            <button type="button" class="btn-h-buy" onclick="buyProductNow('prod_84')">Beli Sekarang</button>
+                            <button type="button" class="btn-h-cart" onclick="addProductToCart(this, 'prod_84')" title="Tambah ke Keranjang">
+                                <img src="keranjangp.png" alt="Keranjang">
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="h-catalog-item" data-id="prod_85">
+                        <div class="h-card-box" onclick="openProduct('prod_85')">
+                            <img class="h-card-img" src="25.jpg" alt="Tas Tangan Wanita Kulit Asli, Model Elegan Putih">
+                            <div class="h-card-info">
+                                <p class="h-card-title">Tas Tangan Wanita Kulit Asli, Model Elegan Putih</p>
+                                <div class="h-card-meta">
+                                    <span>Rp 299.000</span>
+                                    <span class="card-stock-text">Stok : 24</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="h-card-buttons">
+                            <button type="button" class="btn-h-buy" onclick="buyProductNow('prod_85')">Beli Sekarang</button>
+                            <button type="button" class="btn-h-cart" onclick="addProductToCart(this, 'prod_85')" title="Tambah ke Keranjang">
+                                <img src="keranjangp.png" alt="Keranjang">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <section id="searchSection" class="cart-container">
+            <h2>Hasil Pencarian</h2>
+            <div class="cards-3col" id="searchGrid"></div>
+        </section>
+    </div>
+
+    <div class="modal-backdrop" id="deleteConfirmModal">
+        <div class="delete-modal-dialog">
+            <h2 id="deleteModalTitle">Hapus produk?</h2>
+            <p class="delete-modal-desc">Produk yang kamu pilih akan dihapus dari Keranjang.</p>
+            <div class="delete-modal-btns">
+                <button type="button" class="btn-delete-cancel" id="btnCancelDelete">Batal</button>
+                <button type="button" class="btn-delete-confirm" id="btnConfirmDelete">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="addressModal">
+        <div class="modal-dialog">
+            <h2>Daftarkan Alamat</h2>
+            <form id="addressForm" novalidate>
+                <div class="modal-field">
+                    <label for="addrLabel">Label Alamat</label>
+                    <input type="text" id="addrLabel" placeholder="Contoh: Rumah">
+                    <small class="field-error" id="errAddrLabel"></small>
+                </div>
+                <div class="modal-field">
+                    <label for="addrRecipient">Nama Penerima</label>
+                    <input type="text" id="addrRecipient" placeholder="Contoh: Finsya Bayu">
+                    <small class="field-error" id="errAddrRecipient"></small>
+                </div>
+                <div class="modal-field">
+                    <label for="addrPhone">No. Telepon</label>
+                    <input type="text" id="addrPhone" inputmode="numeric" placeholder="Contoh: 081234567890">
+                    <small class="field-error" id="errAddrPhone"></small>
+                </div>
+                <div class="modal-field">
+                    <label for="addrStreet">Alamat Jalan &amp; RT/RW</label>
+                    <input type="text" id="addrStreet" placeholder="Contoh: Jl Merdeka No 10, RT 01, RW 02">
+                    <small class="field-error" id="errAddrStreet"></small>
+                </div>
+                <div class="modal-field">
+                    <label for="addrSubDistrict">Kelurahan &amp; Kecamatan</label>
+                    <input type="text" id="addrSubDistrict" placeholder="Contoh: Kebonsari, Sukun">
+                    <small class="field-error" id="errAddrSubDistrict"></small>
+                </div>
+                <div class="modal-field">
+                    <label for="addrCityPostal">Kota, Provinsi &amp; Kode Pos</label>
+                    <input type="text" id="addrCityPostal" placeholder="Contoh: Kota Malang, Jawa Timur, 65147">
+                    <small class="field-error" id="errAddrCityPostal"></small>
+                </div>
+                <div class="modal-btns">
+                    <button type="button" class="btn-modal-cancel" id="btnCancelModal">Batalkan</button>
+                    <button type="submit" class="btn-modal-save">Simpan Alamat</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div>
+                <div class="footer-brand-header">
+                    <div class="footer-logo-wrapper">
+                        <img src="logo.png" alt="BagMade.ID">
+                    </div>
+                    <span class="footer-brand-name">BagMade.ID</span>
+                </div>
+                <p class="footer-description">
+                    Sentuhan dalam kemewahan modern. Karya seni handmade terbaik yang dirancang khusus untuk menemani momen berharga Anda.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="footer-title">TAUTAN CEPAT</h4>
+                <ul class="footer-links">
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                    <li><a href="#">Syarat &amp; Ketentuan</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">IKUTI KAMI</h4>
+                <div class="social-icons">
+                    <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTFAWrdzvuur__Yk5RF9nPtvi7a5LCAC0zqLLhJL0YCQ&s=10" class="footer-logo-social" alt="Sosial 1"></a>
+                    <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQECDRUDMJ7kmDVTxihLNoqtAmxr7Gq2V35hs3sns-owA&s=10" class="footer-logo-social" alt="Sosial 2"></a>
+                    <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRu7lBjcc0Yir2hwYUaWKjFSeEKInht9UiwX29uoxACcg&s=10" class="footer-logo-social" alt="Sosial 3"></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="footer-title">HUBUNGI KAMI</h4>
+                <ul class="contact-info">
+                    <li class="contact-item">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvOE79KGILeKpI_RWoeOgh6xFxhfGAI7MYZd9PBZu47A&s=10" class="footer-logo-contact" alt="Telepon">
+                        <span>+62 803 1303 1303</span>
+                    </li>
+                    <li class="contact-item">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlXIP2d6EiA5cVHPFK-SCRhHtuiwsnz9aqnV6XreFx0g&s=10" class="footer-logo-contact" alt="Email">
+                        <span>bagmadeid0313@gmail.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="Keranjang.js"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BagMade.id</title>
+    <meta name="referrer" content="no-referrer">
+    <link rel="stylesheet" href="Profil.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-inner">
+            <div class="brand-link">
+                <img src="logo.png" alt="BagMade.id">
+                <span class="brand-text">BagMade.id</span>
+            </div>
+
+            <div class="nav-search">
+                <img src="pencarian.png" alt="Cari" class="nav-search-icon">
+                <input type="text" id="searchInput" placeholder="Cari di BagMade.id">
+            </div>
+
+            <div class="nav-right">
+                <a href="Beranda.html" class="nav-item">Beranda</a>
+                <a href="Produk.html" class="nav-item">Daftar Produk</a>
+                <a href="Keranjang.html" class="nav-cart-btn" id="navCartBtn" title="Keranjang">
+                    <img src="keranjangc.png" alt="Keranjang">
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+
+                <div class="profile-dropdown-wrap" id="profileDropdownWrap">
+                    <div class="nav-profile">
+                        <img src="profil.jpg" alt="Profil" class="nav-avatar" id="navAvatarTop">
+                        <span id="navShortUser"></span>
+                    </div>
+
+                    <div class="profile-dropdown-menu">
+                        <div class="dropdown-user-box">
+                            <img src="profil.jpg" alt="Profil" class="nav-avatar large" id="navAvatarDropdown">
+                            <span id="navFullUser">finsyaabayuubayuuubsi</span>
+                        </div>
+
+                        <a href="Riwayat.html" class="dropdown-item">
+                            <img src="riwayatc.png" alt="Riwayat Transaksi">
+                            <span>Riwayat Transaksi</span>
+                        </a>
+
+                        <a href="Profil.html" class="dropdown-item">
+                            <img src="profilc.png" alt="Edit Profil">
+                            <span>Edit Profil</span>
+                        </a>
+
+                        <a href="index.html" class="dropdown-item" id="btnLogout">
+                            <img src="logoutc.png" alt="Log Out">
+                            <span>Log Out</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="nav-backdrop" id="navBackdrop"></div>
+
+    <main id="mainContent" class="profile-page">
+        <section class="profile-header">
+            <div class="profile-avatar-col">
+                <img src="profil.jpg" alt="Foto Profil" class="profile-big-avatar" id="profileBigAvatar">
+                <input type="file" id="inputAvatarFile" accept="image/*" class="hidden-file-input">
+                <button type="button" class="btn-edit-avatar" id="btnEditAvatar">Edit</button>
+            </div>
+            <div class="profile-header-info">
+                <h1 id="profileDisplayName">finsyaabayuu</h1>
+                <p id="profileDisplayEmail">finsyaabayu13@gmail.com</p>
+            </div>
+        </section>
+
+        <section class="profile-form-grid">
+            <div class="form-group">
+                <label for="inputNama">Nama</label>
+                <div class="input-box" id="boxNama">
+                    <input type="text" id="inputNama" value="finsyaabayuu" readonly>
+                    <button type="button" class="icon-action-btn" id="btnEditNama" title="Edit Nama">
+                        <img src="pensil.png" alt="Edit">
+                    </button>
+                    <button type="button" class="btn-save-inline" id="btnSaveNama">Simpan</button>
+                </div>
+                <small class="field-error" id="errNama"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="inputEmail">Email</label>
+                <div class="input-box readonly-locked">
+                    <input type="email" id="inputEmail" value="finsyaabayu13@gmail.com" readonly disabled>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="inputPassword">Password</label>
+                <div class="input-box" id="boxPassword">
+                    <input type="password" id="inputPassword" value="Bagmade12345" readonly>
+                    <button type="button" class="icon-action-btn" id="btnEditPassword" title="Edit Password">
+                        <img src="pensil.png" alt="Edit">
+                    </button>
+                    <button type="button" class="btn-save-inline" id="btnSavePassword">Simpan</button>
+                </div>
+                <small class="field-error" id="errPassword"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="inputPhone">No. Telepon</label>
+                <div class="input-box" id="boxPhone">
+                    <input type="text" id="inputPhone" inputmode="numeric" value="" readonly>
+                    <button type="button" class="icon-action-btn" id="btnEditPhone" title="Edit No. Telepon">
+                        <img src="pensil.png" alt="Edit">
+                    </button>
+                    <button type="button" class="btn-save-inline" id="btnSavePhone">Simpan</button>
+                </div>
+                <small class="field-error" id="errPhone"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="inputGender">Jenis Kelamin</label>
+                <div class="input-box gender-box" id="boxGender">
+                    <input type="text" id="inputGender" value="Laki-Laki" readonly>
+                    <button type="button" class="icon-action-btn" id="btnGenderDropdown" title="Pilih Jenis Kelamin">
+                        <img src="pilih.png" alt="Pilih">
+                    </button>
+                </div>
+                <div class="gender-options" id="genderOptions">
+                    <button type="button" class="gender-option-item" data-value="Laki-Laki">Laki-Laki</button>
+                    <button type="button" class="gender-option-item" data-value="Perempuan">Perempuan</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="inputBirthDisplay">Tanggal Lahir</label>
+                <div class="input-box date-box" id="boxBirth">
+                    <input type="text" id="inputBirthDisplay" value="" readonly>
+                    <input type="date" id="inputBirthDate" value="" class="native-date-input">
+                    <button type="button" class="icon-action-btn calendar-btn" id="btnEditBirth" title="Pilih Tanggal Lahir">
+                        <img src="kalender.png" alt="Kalender">
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div class="profile-logout-wrap">
+            <button type="button" class="btn-profile-logout" id="btnProfileLogout">
+                <img src="logout.png" alt="Log Out">
+                <span>Log Out</span>
+            </button>
+        </div>
+    </main>
+
+    <section id="searchSection" class="home-catalogs">
+        <h2>Hasil Pencarian</h2>
+        <div class="cards-3col" id="searchGrid"></div>
+    </section>
+
+    <div class="addr-modal-overlay" id="addressModal">
+        <div class="addr-modal-card">
+            <h2>Daftarkan Alamat</h2>
+            <form id="addressForm" novalidate>
+                <div class="addr-field">
+                    <label for="addrLabel">Label Alamat</label>
+                    <input type="text" id="addrLabel" placeholder="Contoh: Rumah">
+                    <small class="field-error" id="errAddrLabel"></small>
+                </div>
+                <div class="addr-field">
+                    <label for="addrRecipient">Nama Penerima</label>
+                    <input type="text" id="addrRecipient" placeholder="Contoh: Finsya Bayu">
+                    <small class="field-error" id="errAddrRecipient"></small>
+                </div>
+                <div class="addr-field">
+                    <label for="addrPhone">No. Telepon</label>
+                    <input type="text" id="addrPhone" inputmode="numeric" placeholder="Contoh: 081234567890">
+                    <small class="field-error" id="errAddrPhone"></small>
+                </div>
+                <div class="addr-field">
+                    <label for="addrStreet">Alamat Jalan &amp; RT/RW</label>
+                    <input type="text" id="addrStreet" placeholder="Contoh: Jl Merdeka No 10, RT 01, RW 02">
+                    <small class="field-error" id="errAddrStreet"></small>
+                </div>
+                <div class="addr-field">
+                    <label for="addrSubDistrict">Kelurahan &amp; Kecamatan</label>
+                    <input type="text" id="addrSubDistrict" placeholder="Contoh: Kebonsari, Sukun">
+                    <small class="field-error" id="errAddrSubDistrict"></small>
+                </div>
+                <div class="addr-field">
+                    <label for="addrCityPostal">Kota, Provinsi &amp; Kode Pos</label>
+                    <input type="text" id="addrCityPostal" placeholder="Contoh: Kota Malang, Jawa Timur, 65147">
+                    <small class="field-error" id="errAddrCityPostal"></small>
+                </div>
+                <div class="addr-actions">
+                    <button type="button" class="btn-addr-cancel" id="btnCancelAddr">Batalkan</button>
+                    <button type="submit" class="btn-addr-save">Simpan Alamat</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div>
+                <div class="footer-brand-header">
+                    <div class="footer-logo-wrapper">
+                        <img src="logo.png" alt="BagMade.ID">
+                    </div>
+                    <span class="footer-brand-name">BagMade.ID</span>
+                </div>
+                <p class="footer-description">
+                    Sentuhan dalam kemewahan modern. Karya seni handmade terbaik yang dirancang khusus untuk menemani momen berharga Anda.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="footer-title">TAUTAN CEPAT</h4>
+                <ul class="footer-links">
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                    <li><a href="#">Syarat &amp; Ketentuan</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">IKUTI KAMI</h4>
+                <div class="social-icons">
+                    <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTFAWrdzvuur__Yk5RF9nPtvi7a5LCAC0zqLLhJL0YCQ&s=10" class="footer-logo-social" alt="Sosial 1"></a>
+                    <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQECDRUDMJ7kmDVTxihLNoqtAmxr7Gq2V35hs3sns-owA&s=10" class="footer-logo-social" alt="Sosial 2"></a>
+                    <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRu7lBjcc0Yir2hwYUaWKjFSeEKInht9UiwX29uoxACcg&s=10" class="footer-logo-social" alt="Sosial 3"></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="footer-title">HUBUNGI KAMI</h4>
+                <ul class="contact-info">
+                    <li class="contact-item">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvOE79KGILeKpI_RWoeOgh6xFxhfGAI7MYZd9PBZu47A&s=10" class="footer-logo-contact" alt="Telepon">
+                        <span>+62 803 1303 1303</span>
+                    </li>
+                    <li class="contact-item">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlXIP2d6EiA5cVHPFK-SCRhHtuiwsnz9aqnV6XreFx0g&s=10" class="footer-logo-contact" alt="Email">
+                        <span>bagmadeid0313@gmail.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="Profil.js"></script>
+</body>
+</html>
